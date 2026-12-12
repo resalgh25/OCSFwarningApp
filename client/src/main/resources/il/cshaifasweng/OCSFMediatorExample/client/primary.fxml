@@ -1,16 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController">
-   <children>
-      <Label text="Welcome" />
-      <Button mnemonicParsing="false" onAction="#sendWarning" text="Send me a warning!" />
-   </children>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="il.cshaifasweng.OCSFMediatorExample.client.PrimaryController"
+      alignment="CENTER"
+      spacing="15"
+      prefWidth="640"
+      prefHeight="480"
+      style="-fx-background-color: #f4f6f9;">
+
    <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      <Insets top="20" bottom="20"
+              left="20" right="20"/>
    </padding>
+
+   <Label text="Tic-Tac-Toe"
+          style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+
+   <HBox alignment="CENTER" spacing="10">
+
+      <Label text="Server IP:"/>
+
+      <TextField fx:id="hostField"
+                 text="localhost"
+                 prefWidth="130"/>
+
+      <Label text="Port:"/>
+
+      <TextField fx:id="portField"
+                 text="3000"
+                 prefWidth="65"/>
+
+      <Button fx:id="connectButton"
+              text="Connect"
+              onAction="#connectToServer"
+              style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+
+   </HBox>
+
+   <Separator/>
+
+   <Label fx:id="playerLabel"
+          text="You are: -"
+          style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+   <Label fx:id="turnLabel"
+          text="Connect to start playing"
+          style="-fx-font-size: 16px;"/>
+
+   <GridPane fx:id="boardGrid"
+             alignment="CENTER"
+             hgap="5"
+             vgap="5"
+             disable="true"/>
+
+   <Label fx:id="statusLabel"
+          text="Not connected"
+          wrapText="true"
+          style="-fx-font-size: 14px;"/>
+
 </VBox>
